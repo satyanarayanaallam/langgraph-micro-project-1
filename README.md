@@ -22,3 +22,14 @@ langgraph-micro-project-1/
 │
 ├── README.md
 └── architecture.png
+
+
+curl -X POST "http://127.0.0.1:8000/run" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "messages": [
+          {"role": "user", "content": "validate this message"}
+        ],
+        "session_id": "test-session-1"
+      }'
+

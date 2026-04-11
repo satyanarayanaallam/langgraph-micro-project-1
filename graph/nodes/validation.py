@@ -1,18 +1,17 @@
 from graph.state import MessagesState
 
 def validation_node(state: MessagesState) -> MessagesState:
-    # Inspect last assistant message and update validation metadata
-    last_assistant_msg = state["messages"][-1].content
-    errors = list(state.get("errors", []))
+    content = state["agent_response"]["content"]
 
-    if "requires validation" in last_assistant_msg.lower():
-        errors.append("Mock validation error: content requires validation.")
+    if re.search(r"[A-Za-z]", content):
         return {
-            "validation_result": "Validation failed",
-            "errors": errors,
+            "validation_result": "valid",
+            "done": True
         }
     else:
         return {
-            "validation_result": "Validation passed",
-            "errors": errors,
+            "validation_result": "invalid",
+            "errors": ["Response failed regex validation"],
+            "should_validate": False,
+            "done": False
         }

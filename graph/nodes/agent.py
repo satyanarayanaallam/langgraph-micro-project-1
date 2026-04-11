@@ -5,12 +5,9 @@ from langchain_core.messages import AIMessage
 llm = MockLLM()
 
 def agent_node(state: MessagesState) -> MessagesState:
-    # Call LLM using the latest user message
-    last_message = state["messages"][-1].content
-    response = llm.generate(last_message)
-
-    # Return reducer-friendly updates (do not return/mutate full messages history)
+    user_text = state.get("ingested_text", "")
+    response = llm.mock_llm(user_text)
     return {
-        "messages": [AIMessage(content=response)],
-        "should_validate": "requires validation" in response.lower(),
+        "agent_response": response,
+        "should_validate": True
     }

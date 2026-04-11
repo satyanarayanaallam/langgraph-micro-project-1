@@ -1,13 +1,27 @@
 from typing import List, Optional, Annotated
 from typing_extensions import TypedDict
 from langgraph.graph.message import add_messages
+from langchain_core.messages import BaseMessage
+from typing import Dict, Any
 
-class MessagesState(TypedDict,total=False):
-    messages: Annotated[List, add_messages]
+class MessagesState(TypedDict, total=False):
+    messages: Annotated[List[BaseMessage], add_messages]
+
+    # Metadata
     session_id: str
     attempts: int
-    validation_result: Optional[str]
+
+    # Error handling
     errors: List[str]
+
+    # Intermediate
+    ingested_text: str
+    agent_response: Dict
+    validation_result: str
+
+    # Routing
     should_validate: bool
-    final_answer: str
-    finak_answer: str
+    done: bool
+
+    # Final
+    final_answer: Dict

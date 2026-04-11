@@ -1,12 +1,15 @@
 from graph.state import MessagesState
 
 def output_node(state: MessagesState):
-    final_text = state["messages"][-1].content
+    agent_resp = state.get("agent_response", {})
+    validation = state.get("validation_result", "")
+
+    final = {
+        "response": agent_resp,
+        "validation": validation
+    }
 
     return {
-        "final_answer": final_text,
-        "finak_answer": final_text,
-        "validation_result": state.get("validation_result"),
-        "errors": state.get("errors", []),
-        "attempts": state.get("attempts", 0)
+        "final_answer": final,
+        "done": True
     }
